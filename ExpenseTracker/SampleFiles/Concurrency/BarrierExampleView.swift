@@ -28,8 +28,22 @@ struct BarrierExampleView: View {
 //                users.append(i)
 //            }
             
+            addUser(user: i)
+            
+            queue.sync {
+                print("Users count:", users.count)
+            }
+        }
+        
+        func addUser(user: Int) {
             queue.async(flags: .barrier) {
-                users.append(i)
+                users.append(user)
+            }
+        }
+        
+        func getUsers() -> [Int] {
+            queue.sync {
+                return users
             }
         }
     }
