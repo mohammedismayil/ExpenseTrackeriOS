@@ -11,7 +11,8 @@ struct BarrierExampleView: View {
     var body: some View {
         Text("Barrier")
             .onAppear {
-                testBarrier()
+//                testBarrier()
+                testSemaphore()
             }
     }
     
@@ -46,6 +47,21 @@ struct BarrierExampleView: View {
                 return users
             }
         }
+    }
+    
+    func testSemaphore() {
+        let semaphore = DispatchSemaphore(value: 2)
+        for i in 0..<100 {
+            DispatchQueue.global().async {
+                semaphore.wait()
+                print("Task \(i) started")
+                Thread.sleep(forTimeInterval: 1)
+                semaphore.signal()
+                print("Task \(i) ended")
+                
+            }
+        }
+        
     }
 }
 
