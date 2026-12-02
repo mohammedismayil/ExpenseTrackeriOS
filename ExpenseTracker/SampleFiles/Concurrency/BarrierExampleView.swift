@@ -12,7 +12,8 @@ struct BarrierExampleView: View {
         Text("Barrier")
             .onAppear {
 //                testBarrier()
-                testSemaphore()
+//                testSemaphore()
+                testBarrierAndSemaphore()
             }
     }
     
@@ -62,6 +63,41 @@ struct BarrierExampleView: View {
             }
         }
         
+    }
+    
+    func testBarrierAndSemaphore() {
+        let barrierQueue: DispatchQueue = DispatchQueue(label: "barrier", attributes: .concurrent)
+        let semaphoreQueue: DispatchQueue = DispatchQueue(label: "semaphore", attributes: .concurrent)
+        
+        var users: [Int] = []
+        
+        barrierQueue.async {
+            print("Read A")
+        }
+
+        barrierQueue.async {
+            print("Read B")
+        }
+
+        for i in 0..<100 {
+            barrierQueue.async(flags: .barrier) {
+                users.append(i)
+                print("User is added \(users)")
+            }
+        }
+
+        barrierQueue.async {
+            print("Read C")
+        }
+        let semaphore = DispatchSemaphore(value: 1)
+        for i in 0..<100 {
+            semaphoreQueue.async {
+                semaphore.wait()
+                users.append(i)
+                print("User is appended: \(users)")
+                semaphore.signal()
+            }
+        }
     }
 }
 
