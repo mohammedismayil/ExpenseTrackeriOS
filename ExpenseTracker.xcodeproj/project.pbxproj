@@ -73,6 +73,7 @@
 			membershipExceptions = (
 				LiveActivity/FootballScoreBoardActivity.swift,
 				LiveActivity/PhoneCallActivity.swift,
+				WidgetLearning/CarWidget.swift,
 			);
 			target = 391069682FEB9535003DA232 /* ExpenseTracker */;
 		};
