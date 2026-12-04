@@ -15,7 +15,14 @@ import AppIntents
 struct CarWidgetView: View {
     let entry: CarWidgetTimeLineEntry
     var body: some View {
-        Text(entry.selectedCar?.name ?? "").containerBackground(.blue, for: .widget)
+        Group {
+            if entry.selectedCar != nil {
+                Text(entry.selectedCar?.name ?? "").containerBackground(.blue, for: .widget)
+            } else {
+                Text("Not logged in").containerBackground(.black, for: .widget)
+            }
+        }
+        
     }
 }
 
@@ -51,7 +58,17 @@ struct CarWidgetIntentTimeLineProvider: AppIntentTimelineProvider {
     }
     
     func timeline(for configuration: CarWidgetIntent, in context: Context) async -> Timeline<CarWidgetTimeLineEntry> {
-        Timeline(entries: [Entry(date: .now, selectedCar: configuration.car ?? nil)], policy: .never)
+        let userDefaults = UserDefaults(
+            suiteName: "group.ismayil.expensetracker"
+        )
+
+        if let id = userDefaults?.string(forKey: "selectedUserId") {
+            let cars = CarQuery.cars(for: id)
+            return Timeline(entries: [Entry(date: .now, selectedCar: configuration.car ?? cars.first)], policy: .never)
+        }
+        
+        return Timeline(entries: [Entry(date: .now, selectedCar: nil)], policy: .never)
+        
     }
     
 }
@@ -73,19 +90,56 @@ struct CarWidgetModel : Codable {
 
 struct CarQuery: EntityQuery {
 
-    let cars = [
-        CarEntity(id: "1", name: "Classic 350"),
-        CarEntity(id: "2", name: "Hyundai i20"),
-        CarEntity(id: "3", name: "Tesla Model 3")
-    ]
-
     func entities(for identifiers: [String]) async throws -> [CarEntity] {
-        cars.filter { identifiers.contains($0.id) }
+        let cars = availableCars()
+
+        return cars.filter {
+            identifiers.contains($0.id)
+        }
     }
 
     func suggestedEntities() async throws -> [CarEntity] {
-        cars
+        availableCars()
     }
+
+    private func availableCars() -> [CarEntity] {
+        let userDefaults = UserDefaults(
+            suiteName: "group.ismayil.expensetracker"
+        )
+
+        if userDefaults?.string(forKey: "selectedUserId") == "1" {
+            return [
+                CarEntity(id: "1", name: "Ford Fiesta"),
+                CarEntity(id: "2", name: "Hyundai i20"),
+                CarEntity(id: "3", name: "Tesla Model 3")
+            ]
+        }
+
+        return [
+            CarEntity(id: "4", name: "Mahindra 3XO"),
+            CarEntity(id: "5", name: "Maruti Swift"),
+            CarEntity(id: "6", name: "Tata Punch")
+        ]
+    }
+    
+    static func cars(for userId: String) -> [CarEntity] {
+            switch userId {
+            case "1":
+                return [
+                    CarEntity(id: "1", name: "Ford Fiesta"),
+                    CarEntity(id: "2", name: "Hyundai i20"),
+                    CarEntity(id: "3", name: "Tesla Model 3")
+                ]
+            case "2":
+                return [
+                    CarEntity(id: "4", name: "Mahindra 3XO"),
+                    CarEntity(id: "5", name: "Maruti Swift"),
+                    CarEntity(id: "6", name: "Tata Punch")
+                ]
+            default:
+                return []
+            }
+        }
 }
 struct CarEntity: AppEntity {
     var id: String
@@ -100,4 +154,42 @@ struct CarEntity: AppEntity {
     }
 
     static var defaultQuery = CarQuery()
+}
+
+class CarWidgetDataProvider {
+    static func isLoggedIn() -> Bool {
+        let userDefaults = UserDefaults(
+            suiteName: "group.ismayil.expensetracker"
+        )
+        if let _ = userDefaults?.string(forKey: "selectedUserId") {
+            return true
+        }
+        return false
+    }
+    
+    static func loginAction() {
+        let userDefaults = UserDefaults(
+            suiteName: "group.ismayil.expensetracker"
+        )
+        if let _ = userDefaults?.string(forKey: "selectedUserId") {
+            userDefaults?.set(nil, forKey: "selectedUserId")
+        } else {
+            userDefaults?.set("1", forKey: "selectedUserId")
+        }
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+    
+    static func switchUser() {
+        let userDefaults = UserDefaults(
+            suiteName: "group.ismayil.expensetracker"
+        )
+        if let userId = userDefaults?.string(forKey: "selectedUserId") {
+            if userId == "1" {
+                userDefaults?.set("2", forKey: "selectedUserId")
+            } else {
+                userDefaults?.set("1", forKey: "selectedUserId")
+            }
+        }
+        WidgetCenter.shared.reloadAllTimelines()
+    }
 }

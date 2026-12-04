@@ -6,12 +6,24 @@
 //
 
 import SwiftUI
+import WidgetKit
 
 struct TaskGroupExampleView: View {
     var body: some View {
-        Text("TaskGroupExampleView").onAppear {
-            fetchData()
+        VStack {
+            Text("TaskGroupExampleView").onAppear {
+                WidgetCenter.shared.reloadAllTimelines()
+                fetchData()
+            }
+            Button(CarWidgetDataProvider.isLoggedIn() ? "Logout" : "Login") {
+                CarWidgetDataProvider.loginAction()
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+            Button("Switch User") {
+                CarWidgetDataProvider.switchUser()
+            }
         }
+        
     }
     
     func fetchData() {
