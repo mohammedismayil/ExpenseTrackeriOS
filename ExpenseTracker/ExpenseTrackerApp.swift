@@ -63,7 +63,8 @@ struct ExpenseTrackerApp: App {
                     })
                     Tab ("", systemImage: "chart.pie.fill", content: {
 //                        SampleUserDetailsView(userDetails: [])
-                        GroupExample()
+//                        GroupExample()
+                        ImageFeedWithGCDView()
                     })
                     Tab ("", systemImage: "person.fill", content: {
                         if  loginViewModel.isLoggedIn {
