@@ -25,7 +25,7 @@ class ExpenseViewModel: ObservableObject {
         let defaults = UserDefaults(
             suiteName: "group.ismayil.expensetracker"
         )
-        let value = defaults?.double(forKey: "totalexpense") ?? 1000
+        let value = defaults?.value(forKey: "totalexpense") as? Double ?? 1000
         totalExpense = value + expense
         defaults?.set(value+expense, forKey: "totalexpense")
     }
