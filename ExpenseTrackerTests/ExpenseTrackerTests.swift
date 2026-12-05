@@ -1,18 +1,15 @@
-//
-//  ExpenseTrackerTests.swift
-//  ExpenseTrackerTests
-//
-//  Created by Mohammed Ismayil on 24/06/26.
-//
+import XCTest
+@testable import ExpenseTracker
 
-import Testing
+final class ExpenseTrackerTests: XCTestCase {
 
-struct ExpenseTrackerTests {
+    
+    func testInitialTotalExpenseIs1000WhenNoValueExists() {
+            let defaults = UserDefaults(suiteName: "group.ismayil.expensetracker")
+            defaults?.removeObject(forKey: "totalexpense")
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-        // Swift Testing Documentation
-        // https://developer.apple.com/documentation/testing
-    }
+            let viewModel = ExpenseViewModel()
 
+            XCTAssertEqual(viewModel.totalExpense, 1000)
+        }
 }

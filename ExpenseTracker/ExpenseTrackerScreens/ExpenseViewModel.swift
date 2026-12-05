@@ -17,7 +17,7 @@ class ExpenseViewModel: ObservableObject {
     var totalExpense: Double
     
     init() {
-        self.totalExpense = defaults?.double(forKey: "totalexpense") ?? 1000
+        self.totalExpense = defaults?.object(forKey: "totalexpense") as? Double ?? 1000
     }
     
     
