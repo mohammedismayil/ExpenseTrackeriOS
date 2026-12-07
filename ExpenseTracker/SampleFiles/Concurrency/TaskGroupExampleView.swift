@@ -22,6 +22,8 @@ struct TaskGroupExampleView: View {
             Button("Switch User") {
                 CarWidgetDataProvider.switchUser()
             }
+        }.task {
+            await fetchDataOptimised()
         }
         
     }
@@ -61,18 +63,33 @@ struct TaskGroupExampleView: View {
     func downloadAll(urls: [URL]) async throws -> [Data] {
         return try await withThrowingTaskGroup(of: (Int,Data).self) { group in
             var list: [Data] = []
-            
+            let maximumCount: Int = 2
+            var nextIndex: Int = 0
             for url in urls {
                 list.append(Data())
             }
-            for (index,url) in urls.enumerated() {
+            for index in 0..<2 {
+                nextIndex += 1
                 group.addTask {
-                    let data = try await URLSession.shared.data(from: url)
+                   
+                    let data = try await URLSession.shared.data(from: urls[index])
                     return (index,data.0)
                 }
             }
             while let result = try await group.next() {
                 list[result.0] = result.1
+                
+                if nextIndex < urls.count {
+                    let index = nextIndex
+                    nextIndex += 1
+                    
+                    group.addTask {
+                        let data = try await URLSession.shared.data(from: urls[index])
+                        return (index,data.0)
+                    }
+                }
+                
+                
             }
             return list
         }
