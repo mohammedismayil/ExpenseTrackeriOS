@@ -13,7 +13,7 @@ struct TaskGroupExampleView: View {
         VStack {
             Text("TaskGroupExampleView").onAppear {
                 WidgetCenter.shared.reloadAllTimelines()
-                fetchData()
+//                fetchData()
             }
             Button(CarWidgetDataProvider.isLoggedIn() ? "Logout" : "Login") {
                 CarWidgetDataProvider.loginAction()
@@ -23,7 +23,7 @@ struct TaskGroupExampleView: View {
                 CarWidgetDataProvider.switchUser()
             }
         }.task {
-            await fetchDataOptimised()
+            await demoTaskGroup()
         }
         
     }
@@ -68,7 +68,7 @@ struct TaskGroupExampleView: View {
             for url in urls {
                 list.append(Data())
             }
-            for index in 0..<2 {
+            for index in 0..<maximumCount {
                 nextIndex += 1
                 group.addTask {
                    
@@ -77,6 +77,7 @@ struct TaskGroupExampleView: View {
                 }
             }
             while let result = try await group.next() {
+                try Task.checkCancellation()
                 list[result.0] = result.1
                 
                 if nextIndex < urls.count {
@@ -93,6 +94,39 @@ struct TaskGroupExampleView: View {
             }
             return list
         }
+    }
+    
+    
+    func demoTaskGroup() async {
+        let totalTasks = 10
+        await withTaskGroup(of: (Int, String).self) { group in
+            var nextIndex = 0
+            for i in 0..<2 {
+                group.addTask {
+                    nextIndex += 1
+                    let data = await getUser(id: i)
+                    return (i,data)
+                }
+            }
+            while let result = await group.next() {
+                print("Getting next for user \(result.0)")
+                if nextIndex < totalTasks {
+                    group.addTask {
+                        let index = nextIndex
+                        nextIndex += 1
+                        let data = await getUser(id: index)
+                        return (index,data)
+                    }
+                }
+            }
+        }
+    }
+    
+    func getUser(id: Int) async -> String {
+        print("Asked Returning user of \(id)")
+        try? await Task.sleep(for: .seconds(1))
+        print("Returning user of \(id)")
+        return "User \(id)"
     }
 }
 
