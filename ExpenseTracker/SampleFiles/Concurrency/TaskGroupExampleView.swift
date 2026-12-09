@@ -128,6 +128,40 @@ struct TaskGroupExampleView: View {
         print("Returning user of \(id)")
         return "User \(id)"
     }
+    
+    func getUserWithThrow(id: Int) async throws -> String {
+        print("Asked Returning user of \(id)")
+        try? await Task.sleep(for: .seconds(1))
+        print("Returning user of \(id)")
+        return "User \(id)"
+    }
+    
+    func demoThrowingTaskGroup() async {
+        let totalTasks = 100
+        await withThrowingTaskGroup(of: (Int, String).self) { group in
+            var nextIndex = 0
+            for i in 0..<10 {
+                nextIndex += 1
+                group.addTask {
+                    
+                    let user = try await getUserWithThrow(id: i)
+                    return (i,user)
+                }
+            }
+            
+            while let result = try? await group.next() {
+                print("Getting next for user \(result.0)")
+                let index = nextIndex
+                nextIndex += 1
+                if nextIndex < totalTasks {
+                    group.addTask {
+                        let data = try await getUserWithThrow(id: index)
+                        return (index,data)
+                    }
+                }
+            }
+        }
+    }
 }
 
 #Preview {
