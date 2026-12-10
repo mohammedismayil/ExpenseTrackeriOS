@@ -21,11 +21,11 @@ class PaymentMethodLegacy {
     }
 }
 
-class OfferPayment: PaymentMethodLegacy {
-    override func cashOnDelivery() {
-        fatalError("cash on delivery not possible on this payment")
-    }
-}
+//class OfferPayment: PaymentMethodLegacy {
+//    override func cashOnDelivery() {
+//        fatalError("cash on delivery not possible on this payment")
+//    }
+//}
 
 protocol CashOnDeliveryProtocol {
     func cashOnDelivery()

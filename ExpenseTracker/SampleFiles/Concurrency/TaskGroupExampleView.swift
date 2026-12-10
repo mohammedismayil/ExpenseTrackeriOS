@@ -23,9 +23,15 @@ struct TaskGroupExampleView: View {
                 CarWidgetDataProvider.switchUser()
             }
         }.task {
-            await demoTaskGroup()
+            await sendableDemo()
         }
         
+    }
+    
+    
+    func sendableDemo() async {
+//        let demo = SendableDemo()
+//        await demo.testNormalClass()
     }
     
     func fetchData() {
@@ -143,7 +149,6 @@ struct TaskGroupExampleView: View {
             for i in 0..<10 {
                 nextIndex += 1
                 group.addTask {
-                    
                     let user = try await getUserWithThrow(id: i)
                     return (i,user)
                 }

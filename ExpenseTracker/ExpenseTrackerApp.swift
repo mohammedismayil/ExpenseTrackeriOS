@@ -59,7 +59,8 @@ struct ExpenseTrackerApp: App {
 //                        DownloadExampleView()
 //                        ActorsBasicsView()
 //                        BarrierExampleView()
-                        TaskGroupExampleView()
+//                        TaskGroupExampleView()
+                        SendableExampleView()
                     })
                     Tab ("", systemImage: "chart.pie.fill", content: {
 //                        SampleUserDetailsView(userDetails: [])
