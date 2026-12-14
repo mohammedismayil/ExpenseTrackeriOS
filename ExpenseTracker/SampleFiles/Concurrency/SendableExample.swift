@@ -68,9 +68,9 @@ class SendableExampleViewModel: ObservableObject {
     }
     
     func runUnSafeCounter() async {
-        var counter = UnSafeCounter()
+        let counter = UnSafeCounter()
         await withTaskGroup(of: Void.self) { group in
-            for i in 0..<10000 {
+            for _ in 0..<10000 {
                 group.addTask {
                     counter.count += 1
                 }
