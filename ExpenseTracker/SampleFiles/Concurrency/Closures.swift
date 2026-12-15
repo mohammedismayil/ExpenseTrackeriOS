@@ -11,7 +11,10 @@ struct ClosuresView: View {
     var body: some View {
         Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
             .onAppear {
-                testMethods()
+                Task {
+                    await testMethods()
+                }
+                
             }
     }
     
@@ -23,10 +26,22 @@ struct ClosuresView: View {
     }
     
     
-    func testMethods() {
-        getUserDataByCompletion { user in
-            print(user)
+    func getUserDataByAsyncCompletion() async -> String {
+        await withCheckedContinuation { continuation in
+            getUserDataByCompletion { user in
+                continuation.resume(returning: user)
+            }
         }
+    }
+    
+    
+    func testMethods() async {
+//        getUserDataByCompletion { user in
+//            print(user)
+//        }
+        
+        let user = await getUserDataByAsyncCompletion()
+        print(user)
     }
 }
 
