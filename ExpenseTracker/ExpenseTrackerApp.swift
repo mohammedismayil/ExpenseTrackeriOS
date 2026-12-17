@@ -23,63 +23,74 @@ struct ExpenseTrackerApp: App {
 //                }
         WindowGroup {
             if #available(iOS 18.0, *) {
-                TabView {
-                    Tab ("", systemImage: "house", content: {
-                        ExpenseOverviewView()
-                        //CartViewRoute()
-//                        ModelScanner()
-//                        NavigationTestingHomeView()
-//                        SearchDebounceView()
-                        //                        SampleUsersListView()
-//                        HomeView()
-//                        ResumableDownloadView()
-//                        XCUITestDemoView()
-//                        OperationQueueExampleView()
-                    })
-                    Tab ("", systemImage: "magnifyingglass", content: {
+                if #available(iOS 26.0, *) {
+                    TabView {
+                        Tab ("", systemImage: "house", content: {
+                            ExpenseOverviewView()
+                            //CartViewRoute()
+                            //                        ModelScanner()
+                            //                        NavigationTestingHomeView()
+                            //                        SearchDebounceView()
+                            //                        SampleUsersListView()
+                            //                        HomeView()
+                            //                        ResumableDownloadView()
+                            //                        XCUITestDemoView()
+                            //                        OperationQueueExampleView()
+                        })
+                        Tab ("", systemImage: "magnifyingglass", content: {
+                            
+                            DailyScreenTimeChart()
+                            //                        NavigationTestingHomeView()
+                            //                        ConcurrencySampleView()
+                            //                        GeometryReaderExample()
+                            //                        DemoViewModelView()
+                            //                        MemoryLeakViewRepresentable()
+                            //                                                StateObjectSampleView()
+                            //                        EnvironmentalObjectProductDetailView()
+                            //                        SampleUserListView()
+                            //                        ProductsListView()
+                            //                        FeedView()
+                            //                        SampleTestingView()
+                        })
+                        Tab ("", systemImage: "plus", content: {
+                            //                        PhotosListView(searchText: "")
+                            //                        CartScreenView()
+                            //                        ScannerView()
+                            //                        SearchDebounceView()
+                            //                        DownloadExampleView()
+                            //                        ActorsBasicsView()
+                            //                        BarrierExampleView()
+                            //                        TaskGroupExampleView()
+                            //                        SendableExampleView()
+                            ClosuresView()
+                        })
+                        //                    Tab ("", systemImage: "chart.pie.fill", content: {
+                        ////                        SampleUserDetailsView(userDetails: [])
+                        ////                        GroupExample()
+                        //                        ImageFeedWithGCDView()
+                        //                    })
+                        Tab ("", systemImage: "person.fill", content: {
+                            if  loginViewModel.isLoggedIn {
+                                LoggedInUserView()
+                            } else {
+                                LoginView()
+                            }
+                            
+                        })
+                        //                    Tab ("", systemImage: "person.fill", content: {
+                        //                        //                    GRPCSampleView()
+                        //                    })
+                        Tab("AI", systemImage: "sparkles") {
+                            Text("AI")
+                        }.tabPlacement(.pinned)
                         
-                        DailyScreenTimeChart()
-//                        NavigationTestingHomeView()
-//                        ConcurrencySampleView()
-//                        GeometryReaderExample()
-                        //                        DemoViewModelView()
-//                        MemoryLeakViewRepresentable()
-//                                                StateObjectSampleView()
-//                        EnvironmentalObjectProductDetailView()
-//                        SampleUserListView()
-//                        ProductsListView()
-//                        FeedView()
-//                        SampleTestingView()
-                    })
-                    Tab ("", systemImage: "plus", content: {
-//                        PhotosListView(searchText: "")
-//                        CartScreenView()
-//                        ScannerView()
-//                        SearchDebounceView()
-//                        DownloadExampleView()
-//                        ActorsBasicsView()
-//                        BarrierExampleView()
-//                        TaskGroupExampleView()
-//                        SendableExampleView()
-                        ClosuresView()
-                    })
-                    Tab ("", systemImage: "chart.pie.fill", content: {
-//                        SampleUserDetailsView(userDetails: [])
-//                        GroupExample()
-                        ImageFeedWithGCDView()
-                    })
-                    Tab ("", systemImage: "person.fill", content: {
-                        if  loginViewModel.isLoggedIn {
-                            LoggedInUserView()
-                        } else {
-                            LoginView()
-                        }
-                        
-                    })
-                    Tab ("", systemImage: "person.fill", content: {
-                        //                    GRPCSampleView()
-                    })
-                }.environmentObject(cartViewModel)
+                    }
+                    .tabViewStyle(.sidebarAdaptable)
+                    .tabBarMinimizeBehavior(.onScrollDown)
+                    .environmentObject(cartViewModel)
+                } else {
+                    // Fallback on earlier versions
+                }
             } else {
                 // Fallback on earlier versions
             }
