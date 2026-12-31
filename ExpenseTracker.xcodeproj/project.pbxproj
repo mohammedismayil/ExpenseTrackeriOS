@@ -7,11 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		3930296A30E625C50034272F /* DemoFramework.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39AF7BCF30E4F63F00EBF934 /* DemoFramework.xcframework */; };
+		3930296B30E625C50034272F /* DemoFramework.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 39AF7BCF30E4F63F00EBF934 /* DemoFramework.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		39575335309385C30096511B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39FA8F2E30922D7700C40719 /* WidgetKit.framework */; };
 		39575336309385C30096511B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39FA8F3030922D7700C40719 /* SwiftUI.framework */; };
 		39575343309385C40096511B /* ExpenseTrackerWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 39575334309385C30096511B /* ExpenseTrackerWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		39AF7BD030E4F63F00EBF934 /* DemoFramework.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39AF7BCF30E4F63F00EBF934 /* DemoFramework.xcframework */; };
-		39AF7BD130E4F63F00EBF934 /* DemoFramework.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 39AF7BCF30E4F63F00EBF934 /* DemoFramework.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,13 +39,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		39AF7BD230E4F63F00EBF934 /* Embed Frameworks */ = {
+		3930296C30E625C50034272F /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				39AF7BD130E4F63F00EBF934 /* DemoFramework.xcframework in Embed Frameworks */,
+				3930296B30E625C50034272F /* DemoFramework.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -135,7 +135,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				39AF7BD030E4F63F00EBF934 /* DemoFramework.xcframework in Frameworks */,
+				3930296A30E625C50034272F /* DemoFramework.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -210,7 +210,7 @@
 				391069662FEB9535003DA232 /* Frameworks */,
 				391069672FEB9535003DA232 /* Resources */,
 				39FA8F4230922D7800C40719 /* Embed Foundation Extensions */,
-				39AF7BD230E4F63F00EBF934 /* Embed Frameworks */,
+				3930296C30E625C50034272F /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
