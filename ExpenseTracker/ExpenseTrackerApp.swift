@@ -38,8 +38,8 @@ struct ExpenseTrackerApp: App {
                             //                        OperationQueueExampleView()
                         })
                         Tab ("", systemImage: "magnifyingglass", content: {
-                            
-                            DailyScreenTimeChart()
+                            UserProfileStateView()
+//                            DailyScreenTimeChart()
                             //                        NavigationTestingHomeView()
                             //                        ConcurrencySampleView()
                             //                        GeometryReaderExample()
