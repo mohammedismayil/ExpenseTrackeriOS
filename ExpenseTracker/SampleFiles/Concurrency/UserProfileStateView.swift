@@ -36,6 +36,7 @@ struct UserProfileStateView: View {
         }
     }
     
+    @MainActor
     func fetchUser() async {
         isLoading = true
         do {
@@ -47,8 +48,6 @@ struct UserProfileStateView: View {
             isLoading = false
             isError = true
         }
-       
-        
     }
 }
 
